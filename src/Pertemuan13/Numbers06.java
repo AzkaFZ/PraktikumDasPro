@@ -11,7 +11,8 @@ public class Numbers06 {
         myNumbers[2] = new int[1];
 
         for (int i = 0; i < myNumbers.length; i++) {
-            System.out.println(Arrays.toString(myNumbers[i]));
+            System.out.println(Arrays.toString(myNumbers));
+            System.out.println(Arrays.deepToString(myNumbers));
         }
         sc.close();
         
