@@ -1,14 +1,6 @@
 package Pertemuan14;
-import java.util.Scanner;
-
-public class Kafe06 {
-    public static void Menu(String namaPelanggan, boolean isMember) {
-        System.out.println("Selamat datang, " + namaPelanggan + "!");
-
-        if (isMember) {
-            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
-
+public class Kafe_06 {
+    public static void Menu() {
         System.out.println(" ===== MENU RESTO KAFE ===== ");
         System.out.println("1. Kopi Hitam - Rp 15,000");
         System.out.println("2. Cappuccino - Rp 20,000");
@@ -21,8 +13,6 @@ public class Kafe06 {
 
     }
     public static void main(String[] args) {
-        Scanner azka = new Scanner(System.in);
-        Menu ("Andi", true);
-        azka.close();
+        Menu ();
     }
 }
