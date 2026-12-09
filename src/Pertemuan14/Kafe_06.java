@@ -7,9 +7,9 @@ public class Kafe_06 {
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
-        if (jamKunjung >=14 && jamKunjung <= 16) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-        }
+        // if (jamKunjung >=14 && jamKunjung <= 16) {
+        //     System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
+        // }
 
         System.out.println(" ===== MENU RESTO KAFE ===== ");
         System.out.println("1. Kopi Hitam - Rp 15,000");
@@ -28,6 +28,21 @@ public class Kafe_06 {
             hargaTotal += hargaItem[pilihanMenu[i]-1] * banyakItem[i];
         }
             return hargaTotal;
+    }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int afterDiskon = total;
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            if (isMember) {
+                afterDiskon = total - (total*60/100);
+            } else
+                afterDiskon = total - (total*50/100);
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            if (isMember) {
+                afterDiskon = total - (total*40/100);
+            } else
+                afterDiskon = total - (total*30/100);
+        }
+        return afterDiskon;
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -60,8 +75,14 @@ public class Kafe_06 {
             tambah = sc.nextLine();
         } while (tambah.equalsIgnoreCase("y"));
 
+        
         int totalBayar = hitungTotalHarga06(pilihanMenu, banyakItem, i);
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar); 
+        System.out.print("Masukkan Kode Promo : ");
+        String KPromo = sc.nextLine();
+        int afterDiskon = hitungDiskon(totalBayar, KPromo, isMember);
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        System.out.println("========================================");
+        System.out.println("Total bayar untuk pesanan Anda: Rp" + afterDiskon);
         sc.close();
     }
 }
