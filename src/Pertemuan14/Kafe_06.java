@@ -21,11 +21,13 @@ public class Kafe_06 {
         System.out.println("==========================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
-    public static int hitungTotalHarga06(int pilihanMenu, int banyakItem) {
+    public static int hitungTotalHarga06(int[] pilihanMenu, int[] banyakItem, int jumlahPesanan) {
         int[] hargaItem = {15000, 20000, 22000, 12000, 10000, 18000};
-
-        int hargaTotal = hargaItem[pilihanMenu-1] * banyakItem;
-        return hargaTotal;
+        int hargaTotal=0;
+        for (int i = 0; i < jumlahPesanan; i++) {
+            hargaTotal += hargaItem[pilihanMenu[i]-1] * banyakItem[i];
+        }
+            return hargaTotal;
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -38,12 +40,27 @@ public class Kafe_06 {
         
         Menu (nama, isMember, jamKunjung);
 
-        System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
+        String tambah;
+        int i=0;
+        int pilihanMenu[] = new int[100];
+        int banyakItem[] = new int[100];
+        do {
+            do {
+                System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
+                pilihanMenu[i] = sc.nextInt();
+                if (pilihanMenu[i]<1 || pilihanMenu[i]>6) {
+                    System.out.println("Menu Tidak Tersedia");
+                }
+            } while (pilihanMenu[i]<1 || pilihanMenu[i]>6);
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            banyakItem[i] = sc.nextInt();
+            sc.nextLine();
+            i++;
+            System.out.print("Tambah Menu? (y/t) : ");
+            tambah = sc.nextLine();
+        } while (tambah.equalsIgnoreCase("y"));
 
-        int totalBayar = hitungTotalHarga06(pilihanMenu, banyakItem);
+        int totalBayar = hitungTotalHarga06(pilihanMenu, banyakItem, i);
         System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar); 
         sc.close();
     }
